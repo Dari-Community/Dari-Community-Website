@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { CurrentYear } from "./current-year";
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-white/[.07] bg-[#07070D]">
@@ -16,8 +19,7 @@ export function SiteFooter() {
           <a href="#contribute" className="hover:text-white">مشارکت</a>
           <a href="https://github.com/Dari-Community" target="_blank" rel="noreferrer" className="hover:text-white">GitHub ↗</a>
         </nav>
-        <p className="text-[10px] text-[#5F5F75]">© {new Date().getFullYear()} Dari Community</p>
-      </div>
+        <p className="text-[10px] text-[#5F5F75]">© <Suspense fallback={null}><CurrentYear /></Suspense> Dari Community</p>      </div>
     </footer>
   );
 }
