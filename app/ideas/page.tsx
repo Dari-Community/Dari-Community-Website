@@ -11,8 +11,9 @@ import { Icon } from "@/components/icon";
 import { getRankedIdeas, getVoteOf } from "@/lib/ideas";
 
 export const metadata: Metadata = {
-  title: "ایده‌ها | Dari Community",
+  title: "ایده‌ها",
   description: "ایده‌های خود را برای دری کامیونیتی بفرستید و به بهترین ایده‌ها رأی دهید.",
+  openGraph: { title: "ایده‌ها | Dari Community", description: "ایده‌های خود را بفرستید و به بهترین ایده‌ها رأی دهید.", url: "/ideas" },
 };
 
 async function Poll() {
