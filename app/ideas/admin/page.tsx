@@ -7,7 +7,7 @@ import { getRankedIdeas } from "@/lib/ideas";
 import { isAdmin } from "./actions";
 
 export const metadata: Metadata = {
-  title: "مدیریت ایده‌ها | Dari Community",
+  title: "مدیریت ایده‌ها",
   robots: { index: false, follow: false },
 };
 
