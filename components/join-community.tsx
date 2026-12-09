@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icon";
 const contributionWays = ["پیشنهاد ایده و نیازهای واقعی", "گزارش خطا و ارائه بازخورد", "کمک در کدنویسی و طراحی", "بهبود مستندات و آموزش", "اشتراک دانش و معرفی پروژه‌ها"];
 
 export function JoinCommunity() {
@@ -12,7 +13,7 @@ export function JoinCommunity() {
             <h2 className="mt-5 max-w-2xl text-3xl font-black leading-[1.65] sm:text-4xl">تکنولوژی آینده را <span className="dc-gradient-text">با هم می‌سازیم.</span></h2>
             <p className="mt-5 max-w-xl text-sm leading-9 text-[#A5A5BC]">برای مشارکت لازم نیست حتماً برنامه‌نویس باشید. یک پیشنهاد خوب، یک گزارش دقیق یا رساندن این پروژه‌ها به دست فردی دیگر هم ارزشمند است.</p>
             <a href="https://github.com/Dari-Community" target="_blank" rel="noreferrer" className="dc-button mt-8 inline-flex items-center gap-3 rounded-xl bg-gradient-to-l from-[#075BFF] to-[#792BFF] px-6 py-3.5 text-sm font-extrabold text-white">
-              به دری کامیونیتی بپیوندید <span>↗</span>
+              به دری کامیونیتی بپیوندید <Icon name="arrow-up-right" />
             </a>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#070711]/60 p-6 backdrop-blur-xl sm:p-8">

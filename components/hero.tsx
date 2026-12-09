@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icon";
 export function Hero() {
   return (
     <section className="dc-noise relative isolate mx-auto flex min-h-[780px] max-w-7xl items-center px-5 pb-24 pt-20 sm:px-8 lg:min-h-[820px] lg:px-10">
@@ -20,11 +21,11 @@ export function Hero() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#projects" className="dc-button inline-flex items-center gap-3 rounded-xl bg-gradient-to-l from-[#075BFF] to-[#087eea] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-950/50">
-              مشاهده پروژه‌ها <span>←</span>
+              مشاهده پروژه‌ها <Icon name="arrow-left" />
             </a>
             <a href="https://github.com/Dari-Community" target="_blank" rel="noreferrer"
               className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#E8E8F5] hover:border-[#8b75ff]/50 hover:bg-white/[.08]">
-              مشارکت در گیت‌هاب <span>↗</span>
+              مشارکت در گیت‌هاب <Icon name="arrow-up-right" />
             </a>
           </div>
           <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[11px] font-medium text-[#77778F]">
@@ -52,7 +53,7 @@ export function Hero() {
         </div>
       </div>
       <a href="#about" className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[9px] tracking-[.25em] text-[#686880]" aria-label="رفتن به بخش بعدی">
-        <span>SCROLL TO EXPLORE</span><span className="dc-scroll text-lg text-[#00D9FF]">↓</span>
+        <span>SCROLL TO EXPLORE</span><span className="dc-scroll text-[#00D9FF]"><Icon name="arrow-down" className="h-5 w-5" /></span>
       </a>
     </section>
   );

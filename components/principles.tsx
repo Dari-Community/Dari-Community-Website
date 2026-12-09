@@ -1,11 +1,12 @@
 import { SectionHeading } from "@/components/section-heading";
+import { Icon, type IconName } from "@/components/icon";
 
-const principles = [
-  { n: "01", title: "ساده شروع می‌کنیم", en: "START SIMPLE", text: "از ساده‌ترین ابزار مناسب آغاز می‌کنیم؛ بدون پیچیدگی و وابستگی غیرضروری.", symbol: "↗" },
-  { n: "02", title: "متن‌باز می‌سازیم", en: "OPEN BY DEFAULT", text: "پروژه‌ها را تا جای ممکن آزاد، قابل بررسی، استفاده و توسعه نگه می‌داریم.", symbol: "⌘" },
-  { n: "03", title: "مسئله واقعی را حل می‌کنیم", en: "REAL PROBLEMS", text: "اول نیاز را می‌شناسیم و بعد سراغ ساخت راه‌حلی کاربردی می‌رویم.", symbol: "◎" },
-  { n: "04", title: "با جامعه رشد می‌کنیم", en: "COMMUNITY DRIVEN", text: "ایده، بازخورد، دانش و مشارکت هر فرد می‌تواند مسیر پروژه را بهتر کند.", symbol: "✳" },
-  { n: "05", title: "از نیازهای محلی آغاز می‌کنیم", en: "LOCAL FIRST", text: "زبان دری و نیازهای جامعه افغانستان بخشی از نقطه شروع طراحی ما هستند.", symbol: "⌁" },
+const principles: { n: string; title: string; en: string; text: string; icon: IconName }[] = [
+  { n: "01", title: "ساده شروع می‌کنیم", en: "START SIMPLE", text: "از ساده‌ترین ابزار مناسب آغاز می‌کنیم؛ بدون پیچیدگی و وابستگی غیرضروری.", icon: "arrow-up-right" },
+  { n: "02", title: "متن‌باز می‌سازیم", en: "OPEN BY DEFAULT", text: "پروژه‌ها را تا جای ممکن آزاد، قابل بررسی، استفاده و توسعه نگه می‌داریم.", icon: "command" },
+  { n: "03", title: "مسئله واقعی را حل می‌کنیم", en: "REAL PROBLEMS", text: "اول نیاز را می‌شناسیم و بعد سراغ ساخت راه‌حلی کاربردی می‌رویم.", icon: "target" },
+  { n: "04", title: "با جامعه رشد می‌کنیم", en: "COMMUNITY DRIVEN", text: "ایده، بازخورد، دانش و مشارکت هر فرد می‌تواند مسیر پروژه را بهتر کند.", icon: "sparkle" },
+  { n: "05", title: "از نیازهای محلی آغاز می‌کنیم", en: "LOCAL FIRST", text: "زبان دری و نیازهای جامعه افغانستان بخشی از نقطه شروع طراحی ما هستند.", icon: "bolt" },
 ];
 
 export function Principles() {
@@ -20,7 +21,7 @@ export function Principles() {
           <article key={p.n} className="dc-card group rounded-2xl border border-white/[.08] bg-[#0B0B16] p-5">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[10px] text-[#606078]">{p.n}</span>
-              <span className="text-2xl text-[#55DFFF] transition duration-300 group-hover:scale-110 group-hover:text-[#A88BFF]">{p.symbol}</span>
+              <span className="text-[#55DFFF] transition duration-300 group-hover:scale-110 group-hover:text-[#A88BFF]"><Icon name={p.icon} className="h-6 w-6" /></span>
             </div>
             <p className="mt-10 text-[9px] font-bold tracking-[.15em] text-[#77778F]" dir="ltr">{p.en}</p>
             <h3 className="mt-3 text-base font-extrabold leading-7">{p.title}</h3>
