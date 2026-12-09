@@ -1,0 +1,89 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { voteForIdea } from "@/app/ideas/actions";
+import { Icon } from "@/components/icon";
+import { getFingerprint, getLocalToken } from "./fingerprint";
+import type { Idea } from "@/lib/ideas";
+
+export function IdeasPoll({ ideas, votedId }: { ideas: Idea[]; votedId: string | null }) {
+  const [pending, startTransition] = useTransition();
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const total = ideas.reduce((sum, idea) => sum + idea.votes, 0);
+  const hasVoted = Boolean(votedId) || message?.ok === true;
+
+  function vote(id: string) {
+    setActiveId(id);
+    startTransition(async () => {
+      const result = await voteForIdea(id, await getFingerprint(), getLocalToken());
+      setMessage({ ok: result.ok, text: result.message });
+    });
+  }
+
+  if (!ideas.length) {
+    return (
+      <div className="rounded-2xl border border-dashed border-white/15 bg-[#0B0B16] p-10 text-center">
+        <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.04] text-[#65E8FF]">
+          <Icon name="lightbulb" className="h-7 w-7" />
+        </span>
+        <p className="mt-5 text-sm font-bold">هنوز ایده‌ای ثبت نشده است.</p>
+        <p className="mt-2 text-xs text-[#9292AA]">اولین ایده را از فرم پایین همین صفحه ثبت کنید.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#9292AA]">
+        <span className="inline-flex items-center gap-2">
+          <Icon name="lock" className="h-3.5 w-3.5 text-[#65E8FF]" />
+          هر نفر فقط یک رأی دارد، بدون نیاز به ثبت‌نام.
+        </span>
+        <span className="font-mono" dir="ltr">{total} VOTES · {ideas.length} IDEAS</span>
+      </div>
+
+      {message && (
+        <p className={`mb-5 rounded-xl border px-4 py-3 text-xs font-bold ${message.ok ? "border-[#00D9FF]/30 bg-[#00D9FF]/[.08] text-[#7cecff]" : "border-[#ff5c8a]/30 bg-[#ff5c8a]/[.08] text-[#ff9ab6]"}`}>
+          {message.text}
+        </p>
+      )}
+
+      <ol className="space-y-3">
+        {ideas.map((idea, i) => {
+          const percent = total ? Math.round((idea.votes / total) * 100) : 0;
+          const isMine = votedId === idea.id || (message?.ok && activeId === idea.id);
+          return (
+            <li key={idea.id} className={`dc-card relative overflow-hidden rounded-2xl border bg-[#0B0B16] p-5 sm:p-6 ${isMine ? "border-[#00D9FF]/45" : "border-white/[.08]"}`}>
+              <div className="absolute inset-y-0 right-0 bg-gradient-to-l from-[#075BFF]/15 to-[#792BFF]/10 transition-all duration-700" style={{ width: `${percent}%` }} />
+              <div className="relative flex items-start gap-4">
+                <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border font-mono text-xs font-bold ${i === 0 && idea.votes > 0 ? "border-[#00D9FF]/40 bg-[#00D9FF]/10 text-[#65E8FF]" : "border-white/10 bg-white/[.04] text-[#8A9BFF]"}`}>
+                  {i === 0 && idea.votes > 0 ? <Icon name="trophy" className="h-5 w-5" /> : String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-extrabold leading-7 sm:text-lg">{idea.title}</h3>
+                  <p className="mt-1 text-[11px] font-bold text-[#63DFFF]">{idea.purpose}</p>
+                  <p className="mt-2 text-xs leading-7 text-[#9292AA]">{idea.description}</p>
+                </div>
+                <div className="flex shrink-0 flex-col items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => vote(idea.id)}
+                    disabled={hasVoted || pending}
+                    aria-label={`رأی به ${idea.title}`}
+                    className={`dc-button grid h-11 w-11 place-items-center rounded-xl border transition disabled:cursor-not-allowed ${isMine ? "border-[#00D9FF]/50 bg-[#00D9FF]/15 text-[#65E8FF]" : "border-white/15 bg-white/[.04] text-white hover:border-[#00D9FF]/50 disabled:opacity-40 disabled:hover:translate-y-0"}`}
+                  >
+                    {pending && activeId === idea.id ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" /> : <Icon name={isMine ? "check" : "chevron-up"} className="h-5 w-5" />}
+                  </button>
+                  <span className="font-mono text-xs font-bold text-[#D6D6E5]">{idea.votes}</span>
+                  <span className="font-mono text-[9px] text-[#77778F]">{percent}%</span>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
