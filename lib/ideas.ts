@@ -97,3 +97,8 @@ export async function canSubmitIdea(deviceId: string) {
   if (count === 1) await redis.expire(key, 86400);
   return count <= 3;
 }
+
+export async function deleteIdea(id: string) {
+  await redis.hdel(IDEAS, id);
+  await redis.zrem(RANKING, id);
+}
