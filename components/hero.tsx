@@ -27,6 +27,10 @@ export function Hero() {
               className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#E8E8F5] hover:border-[#8b75ff]/50 hover:bg-white/[.08]">
               مشارکت در گیت‌هاب <Icon name="arrow-up-right" />
             </a>
+            <a href="/ideas"
+              className="dc-button inline-flex items-center gap-3 rounded-xl border border-[#8b65ff]/35 bg-[#792BFF]/10 px-6 py-3.5 text-sm font-bold text-[#E8E8F5] hover:border-[#00D9FF]/50 hover:bg-[#792BFF]/20">
+              ایده‌ها <Icon name="lightbulb" />
+            </a>
           </div>
           <div className="mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[11px] font-medium text-[#77778F]">
             <span className="flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" />متن‌باز و در دسترس</span>
