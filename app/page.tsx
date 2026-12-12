@@ -7,7 +7,6 @@ import { BuildApproach } from "@/components/build-approach";
 import { JoinCommunity } from "@/components/join-community";
 import { SiteFooter } from "@/components/site-footer";
 import { MotionStyles } from "@/components/motion-styles";
-import { AadsAd } from "@/components/aads";
 
 export default function HomePage() {
   return (
@@ -18,7 +17,6 @@ export default function HomePage() {
       <About />
       <Principles />
       <Projects />
-      <AadsAd />
       <BuildApproach />
       <JoinCommunity />
       <SiteFooter />
