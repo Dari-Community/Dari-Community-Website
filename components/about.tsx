@@ -1,4 +1,5 @@
 import { SectionHeading } from "@/components/section-heading";
+import { AboutMarquee } from "@/components/about-marquee";
 
 const mission = [
   "تقویت زیرساخت تکنولوژی افغانستان",
@@ -9,8 +10,9 @@ const mission = [
 
 export function About() {
   return (
-    <section id="about" className="relative border-y border-white/[.06] bg-[#090914] py-24 sm:py-32">
+    <section id="about" className="relative isolate overflow-hidden border-y border-white/[.06] bg-[#090914] py-24 sm:py-32">
       <div className="absolute left-0 top-0 h-full w-1/2 bg-gradient-to-l from-transparent to-[#10102a]/40" />
+      <AboutMarquee />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-24 lg:px-10">
         <SectionHeading eyebrow="01 / ABOUT US" title="تکنولوژی باید به زبان و نیاز مردم نزدیک باشد." description="دری کامیونیتی فضایی برای شناسایی نیازهای دیجیتال، طراحی راه‌حل و ساخت پروژه‌های آزاد و کاربردی است." />
         <div>

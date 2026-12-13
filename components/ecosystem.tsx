@@ -28,11 +28,9 @@ const apps: App[] = [
 
 const projects: Project[] = [
   { name: "مبانی برنامه‌نویسی", en: "Programming Fundamentals", desc: "آموزش تعاملی مفاهیم بنیادی برنامه‌نویسی به دری و پشتو، از صفر.", site: "https://dari-community.github.io/Programming-Fundamentals/", repo: GH + "Programming-Fundamentals", kind: "آموزش" },
-  { name: "واژه‌یاب", en: "Vajeyab", desc: "گنجینهٔ واژه‌های دری برای جست‌وجو و یافتن واژه.", site: "https://dari-community.github.io/vajeyab/", repo: GH + "vajeyab", kind: "زبان" },
   { name: "طرح‌ساز", en: "Tarhsaz", desc: "ساخت پوستر متنی فارسی/دری در مرورگر با خروجی PNG.", site: "https://dari-community.github.io/Tarhsaz/", repo: GH + "Tarhsaz", kind: "طراحی" },
   { name: "رسیدخوان", en: "Rasid Khan", desc: "حساب خرید: کالا وارد کنید و مجموع و تخفیف را ببینید.", site: "https://dari-community.github.io/Rasid-Khan/", repo: GH + "Rasid-Khan", kind: "ابزار" },
   { name: "نقشه‌های SVG جهان", en: "SVG World Maps", desc: "نقشه‌های SVG سبک و قابل شخصی‌سازی برای پروژه‌های جاوااسکریپت.", site: "https://svg-world-maps.vercel.app/", repo: GH + "svg-world-maps", kind: "کتابخانه" },
-  { name: "داشبورد Issueها", en: "Issues Dashboard", desc: "مشاهدهٔ یک‌جای Issueهای همهٔ مخزن‌های یک سازمان گیت‌هاب.", site: "https://dari-community.github.io/Issues-Dashboard/", repo: GH + "Issues-Dashboard", kind: "ابزار" },
   { name: "قالب شروع", en: "Starter", desc: "قالب یک‌دست برای شروع پروژه‌های متن‌باز دری کامیونیتی.", repo: GH + "starter", kind: "قالب" },
 ];
 
@@ -58,7 +56,7 @@ export function Ecosystem() {
             <span className="dc-tab-pill absolute inset-y-1.5 rounded-xl" style={{ width: "calc((100% - 12px) / 3)", insetInlineStart: `calc(6px + ${idx} * (100% - 12px) / 3)` }} />
             {tabs.map((t) => (
               <button key={t.id} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
-                className={`relative z-10 flex flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 transition-colors ${tab === t.id ? "text-white" : "text-[#8a8aa3] hover:text-white"}`}>
+                className={`relative z-10 flex flex-col items-center gap-0.5 rounded-xl px-2 py-2.5 transition-colors ${tab === t.id ? "dc-tab-on text-white" : "text-[#8a8aa3] hover:text-white"}`}>
                 <span className="text-xs font-extrabold sm:text-sm">{t.label} <span className="font-mono text-[10px] opacity-60">{t.count}</span></span>
                 <span className="text-[8px] tracking-[.2em] opacity-60" dir="ltr">{t.en}</span>
               </button>

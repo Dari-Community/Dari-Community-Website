@@ -34,7 +34,7 @@ function PollSkeleton() {
 
 export default function IdeasPage() {
   return (
-    <main dir="rtl" lang="fa" className="dc-site min-h-screen overflow-hidden bg-[#050509] text-[#F5F5FF] selection:bg-cyan-300 selection:text-[#050509]">
+    <main dir="rtl" lang="fa" className="dc-site min-h-screen overflow-x-clip bg-[#050509] text-[#F5F5FF] selection:bg-cyan-300 selection:text-[#050509]">
       <MotionStyles />
       <SiteHeader />
 
