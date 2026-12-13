@@ -51,7 +51,8 @@ export function PrinciplesDeck({ principles, children }: { principles: Principle
           const gap = Math.min(16, (w - cardW * n) / (n - 1));
           const rowW = cardW * n + gap * (n - 1);
           // RTL: first card on the right
-          const targetX = rowW / 2 - cardW / 2 - i * (cardW + gap);
+          const rtl = getComputedStyle(stage).direction === "rtl";
+          const targetX = (rowW / 2 - cardW / 2 - i * (cardW + gap)) * (rtl ? 1 : -1);
           const arc = Math.abs(i - (n - 1) / 2);
           x = targetX * open;
           y = pileY * (1 - open) + arc * arc * 6 * open * (1 - open) * 4 - Math.sin(open * Math.PI) * 30;
@@ -65,7 +66,7 @@ export function PrinciplesDeck({ principles, children }: { principles: Principle
           const local = i < n - 1 ? clamp((p - start - i * span) / span) : 0;
           const gather = p > 0.85 ? ease((p - 0.85) / 0.15) : 0;
           const out = ease(local) * (1 - gather);
-          x = -out * w * 1.05;
+          x = (getComputedStyle(stage).direction === "rtl" ? -1 : 1) * out * w * 1.05;
           y = pileY + out * 40;
           r = jitterR * (1 - out) - out * 22;
           o = 1 - out;

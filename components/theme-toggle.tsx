@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from "react";
+import { useI18n } from "@/components/i18n-provider";
 
 type Theme = "dark" | "light";
 
@@ -9,6 +10,7 @@ type Theme = "dark" | "light";
  * The new theme sweeps across the page as a growing circle from the switch.
  */
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  const { t } = useI18n();
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -45,7 +47,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       role="switch"
       aria-checked={light}
-      aria-label={light ? "تغییر به حالت تاریک" : "تغییر به حالت روشن"}
+      aria-label={light ? t.nav.toDark : t.nav.toLight}
       data-state={theme}
       dir="ltr"
       className={`dc-sky relative h-9 w-[68px] shrink-0 overflow-hidden rounded-full ${className}`}

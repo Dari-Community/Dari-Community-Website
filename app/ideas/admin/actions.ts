@@ -23,15 +23,17 @@ export async function isAdmin() {
 export async function adminLogin(_prev: string | null, formData: FormData): Promise<string | null> {
   const key = process.env.ADMIN_KEY;
   const input = String(formData.get("key") ?? "");
-  if (!key || !input || !sameKey(input, key)) return "کلید نادرست است.";
+  if (!key || !input || !sameKey(input, key)) return "wrongKey";
 
-  (await cookies()).set(ADMIN_COOKIE, hash(key), { httpOnly: true, secure: true, sameSite: "strict", path: "/ideas", maxAge: 60 * 60 * 24 * 30 });
+  (await cookies()).set(ADMIN_COOKIE, hash(key), { httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: 60 * 60 * 24 * 30 });
   refresh();
   return null;
 }
 
 export async function adminLogout() {
-  (await cookies()).delete({ name: ADMIN_COOKIE, path: "/ideas" });
+  const store = await cookies();
+  store.delete({ name: ADMIN_COOKIE, path: "/" });
+  store.delete({ name: ADMIN_COOKIE, path: "/ideas" });
   refresh();
 }
 
