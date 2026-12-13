@@ -12,7 +12,7 @@ export function BuildApproach() {
     <section id="approach" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-10">
       <div className="grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
         <div>
-          <SectionHeading eyebrow="04 / HOW WE BUILD" title="پیچیدگی بیشتر، همیشه به معنی راه‌حل بهتر نیست." description="ما آگاهانه از پیچیده‌کردن پروژه‌ها دوری می‌کنیم. هدف ساخت تکنولوژی مفید است، نه استفاده از تکنولوژی صرفاً برای نمایش آن." />
+          <SectionHeading eyebrow="03 / HOW WE BUILD" title="پیچیدگی بیشتر، همیشه به معنی راه‌حل بهتر نیست." description="ما آگاهانه از پیچیده‌کردن پروژه‌ها دوری می‌کنیم. هدف ساخت تکنولوژی مفید است، نه استفاده از تکنولوژی صرفاً برای نمایش آن." />
           <div className="mt-8 rounded-2xl border border-[#075BFF]/20 bg-gradient-to-br from-[#075BFF]/10 to-[#792BFF]/[.06] p-5">
             <p className="text-xs leading-8 text-[#D7D7E8]">اگر HTML، CSS و JavaScript کافی باشند، از همان‌ها استفاده می‌کنیم. ابزارهای بزرگ‌تر زمانی وارد می‌شوند که واقعاً به آن‌ها نیاز داشته باشیم.</p>
           </div>

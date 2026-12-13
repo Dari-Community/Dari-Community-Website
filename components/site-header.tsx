@@ -2,7 +2,6 @@ import { Icon } from "@/components/icon";
 const navItems = [
   ["درباره ما", "/#about"],
   ["نگرش ما", "/#principles"],
-  ["پروژه‌ها", "/#projects"],
   ["روش ساخت", "/#approach"],
   ["ایده‌ها", "/ideas"],
 ];
