@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
+import "../motion.css";
 import "../theme-light.css";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale, localeMeta, locales, localePath } from "@/lib/i18n";
@@ -40,6 +41,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   return (
     <html lang={meta.htmlLang} dir={meta.dir} data-theme="dark" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" />
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("dc-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}` }} />
       </head>
       <body className="min-h-full flex flex-col">

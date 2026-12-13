@@ -4,7 +4,6 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { MotionStyles } from "@/components/motion-styles";
 import { SectionHeading } from "@/components/section-heading";
 import { IdeasPoll } from "@/components/ideas/ideas-poll";
 import { IdeaForm } from "@/components/ideas/idea-form";
@@ -48,7 +47,6 @@ export default async function IdeasPage({ params }: PageProps<"/[lang]/ideas">) 
   const { dir, htmlLang } = localeMeta[lang];
   return (
     <main dir={dir} lang={htmlLang} className="dc-site min-h-screen overflow-x-clip bg-[#050509] text-[#F5F5FF] selection:bg-cyan-300 selection:text-[#050509]">
-      <MotionStyles />
       <SiteHeader />
 
       <section className="dc-noise relative isolate mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:px-10">

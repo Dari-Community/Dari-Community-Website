@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -17,7 +18,20 @@ export function SiteHeader() {
     { label: n.about, en: "ABOUT", href: href("/#about") },
     { label: n.projects, en: "PROJECTS", href: href("/#ecosystem") },
   ];
-  const [open, setOpen] = useState(false);
+  const [open, setOpenState] = useState(false);
+  const openedAt = useRef(0);
+  const pathname = usePathname();
+  const setOpen = (v: boolean | ((p: boolean) => boolean)) =>
+    setOpenState((prev) => {
+      const next = typeof v === "function" ? v(prev) : v;
+      if (next && !prev) openedAt.current = performance.now();
+      return next;
+    });
+  // Ignore a stray close that lands right after opening (e.g. a ghost tap on the backdrop).
+  const closeFromBackdrop = () => { if (performance.now() - openedAt.current > 400) setOpenState(false); };
+
+  // Close the menu whenever the route changes.
+  useEffect(() => { setOpenState(false); }, [pathname]);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -67,7 +81,7 @@ export function SiteHeader() {
       </header>
 
       <div id="dc-mobile-menu" data-open={open ? "1" : "0"} aria-hidden={!open} className="dc-menu fixed inset-0 z-40 lg:hidden" dir={localeMeta[lang].dir}>
-        <div className="dc-menu-bg absolute inset-0 bg-[#050509]" onClick={() => setOpen(false)} />
+        <div className="dc-menu-bg absolute inset-0 bg-[#050509]" onClick={closeFromBackdrop} />
         <div className="dc-menu-orb absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#792BFF]/20 blur-[80px]" />
         <div className="dc-menu-orb absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#075BFF]/20 blur-[80px]" />
         <nav aria-label={n.mobileNav} className="relative flex h-full flex-col px-6 pb-10 pt-28">
