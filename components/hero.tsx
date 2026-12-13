@@ -24,7 +24,7 @@ export function Hero() {
             با هدف تقویت زیرساخت تکنولوژی افغانستان.
           </p>
           <div className="dc-rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: ".8s" }}>
-            <a href="#about" className="dc-button dc-shine relative inline-flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-l from-[#075BFF] to-[#087eea] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-950/50">
+            <a href="#about" data-magnetic className="dc-button dc-shine dc-cta-glow relative inline-flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-l from-[#075BFF] to-[#087eea] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-950/50">
               آشنایی با ما <Icon name="arrow-left" />
             </a>
             <a href="https://github.com/Dari-Community" target="_blank" rel="noreferrer"

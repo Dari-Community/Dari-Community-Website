@@ -48,7 +48,7 @@ export function MotionStyles() {
       .dc-chip-b { animation-delay: 1.2s, 3s; }
       .dc-mouse { width:20px; height:32px; border:1.5px solid rgba(0,217,255,.55); border-radius:12px; display:flex; justify-content:center; padding-top:6px; }
       .dc-mouse-dot { width:3px; height:7px; border-radius:3px; background:#00D9FF; animation: dc-wheel 1.8s ease-in-out infinite; }
-      .dc-card { position:relative; overflow:hidden; }
+      .dc-card { overflow:hidden; } .dc-card:not(.absolute) { position:relative; }
       .dc-card:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .35s ease; background: radial-gradient(300px circle at var(--cx,50%) var(--cy,50%), rgba(0,217,255,.12), transparent 60%); }
       .dc-card:hover:before { opacity:1; }
       .dc-reveal { opacity:0; transform:translateY(28px); filter:blur(6px); transition: opacity .9s cubic-bezier(.16,1,.3,1) var(--dc-delay,0ms), transform .9s cubic-bezier(.16,1,.3,1) var(--dc-delay,0ms), filter .9s ease var(--dc-delay,0ms); }
@@ -66,6 +66,54 @@ export function MotionStyles() {
       @keyframes dc-grid { to{background-position:0 58px, 58px 0} }
       @keyframes dc-aurora { 0%,100%{transform:translate(0,0) scale(1); opacity:.7} 50%{transform:translate(-40px,30px) scale(1.15); opacity:1} }
       @media (prefers-reduced-motion:reduce) { .dc-reveal { opacity:1; transform:none; filter:none; } .dc-tilt { transform:none; } }
+
+      /* ---- Deck ---- */
+      .dc-deck-card { transform-origin: 50% 90%; will-change: transform; transition: border-color .35s ease, background .35s ease, box-shadow .35s ease; backface-visibility:hidden; }
+      .dc-deck-card[data-active="1"] { border-color: rgba(0,217,255,.45); box-shadow: 0 30px 90px -20px rgba(0,80,255,.45); }
+      .dc-deck-dot { transition: width .3s ease, background .3s ease; }
+      .dc-deck-dot[data-on="1"] { width: 20px; background: #00D9FF; }
+      .dc-deck-glow { opacity: calc(.4 + var(--deck-p, 0) * .6); }
+      [data-static] { height:auto !important; }
+      [data-static] > div { position:static; height:auto; }
+      [data-static] .dc-deck-stage { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); padding-block:40px 80px; }
+      [data-static] .dc-deck-card { position:relative; width:auto; }
+      /* ---- Tabs / ecosystem ---- */
+      .dc-tab-pill { background: linear-gradient(135deg,#075BFF,#792BFF); box-shadow: 0 8px 30px -6px rgba(7,91,255,.6); transition: inset-inline-start .5s cubic-bezier(.65,0,.35,1); }
+      .dc-pop-in { animation: dc-pop-card .7s cubic-bezier(.16,1,.3,1) both; }
+      @keyframes dc-pop-card { from{opacity:0; transform:translateY(24px) scale(.96) rotateX(8deg); filter:blur(6px)} to{opacity:1; transform:none; filter:none} }
+      /* ---- CTAs ---- */
+      .dc-shine { isolation:isolate; }
+      .dc-shine:after { z-index:1; pointer-events:none; }
+      [data-magnetic] { transition: translate .35s cubic-bezier(.2,.8,.2,1), transform .25s ease, box-shadow .25s ease; }
+      .dc-cta-glow { box-shadow: 0 0 0 0 rgba(0,217,255,.5), 0 12px 40px -8px rgba(7,91,255,.7); animation: dc-cta-pulse 2.6s ease-out infinite; }
+      .dc-cta-glow:hover { box-shadow: 0 0 0 6px rgba(0,217,255,.12), 0 18px 50px -6px rgba(121,43,255,.8); }
+      @keyframes dc-cta-pulse { 0%{box-shadow:0 0 0 0 rgba(0,217,255,.45), 0 12px 40px -8px rgba(7,91,255,.7)} 70%,100%{box-shadow:0 0 0 14px rgba(0,217,255,0), 0 12px 40px -8px rgba(7,91,255,.7)} }
+      /* ---- Join card: running border ---- */
+      .dc-border-run:after { content:""; position:absolute; inset:0; border-radius:inherit; padding:1px; pointer-events:none; z-index:2;
+        background: conic-gradient(from var(--dc-a,0deg), transparent 0 70%, #00D9FF 80%, #792BFF 90%, transparent 100%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: dc-border-spin 6s linear infinite; }
+      @property --dc-a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
+      @keyframes dc-border-spin { to{ --dc-a:360deg } }
+      .dc-net { -webkit-mask-image: radial-gradient(ellipse 60% 80% at 20% 50%, #000 40%, transparent 85%); mask-image: radial-gradient(ellipse 60% 80% at 20% 50%, #000 40%, transparent 85%); opacity:.9; }
+      .dc-wave-mask { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 70%, transparent); }
+      .dc-bg-canvas { width:100% !important; height:100% !important; display:block; opacity:0; }
+      .dc-steps-fill { transform: scaleY(0); transition: transform .15s linear; }
+      /* ---- Footer ---- */
+      .dc-flink { position:relative; transition: color .25s ease; }
+      .dc-flink:after { content:""; position:absolute; right:0; bottom:-3px; height:1px; width:100%; background:linear-gradient(90deg,#792BFF,#00D9FF); transform:scaleX(0); transform-origin:right; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+      .dc-flink:hover { color:#fff; } .dc-flink:hover:after { transform:scaleX(1); }
+      .dc-footer-word { font-size: clamp(3rem, 14vw, 13rem); margin-bottom:-.12em; background: linear-gradient(180deg, rgba(120,140,255,.22), rgba(120,140,255,0) 85%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+      .dc-footer-glow { animation: dc-aurora 14s ease-in-out infinite; }
+      /* ---- Mobile performance ---- */
+      @media (max-width: 767px) {
+        .dc-aurora, .dc-pulse { animation: none; }
+        [class*="blur-[130px]"], [class*="blur-[110px]"] { filter: blur(70px) !important; }
+        .dc-grid-move { animation: none; }
+        .dc-card:hover { transform:none; }
+        .backdrop-blur-xl { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      }
+      @media (hover: none) { .dc-spotlight { display:none; } }
+      @media (prefers-reduced-motion:reduce) { .dc-cta-glow, .dc-border-run:after { animation:none; } .dc-steps-fill { transform:none; } }
       html { scroll-behavior:smooth; }
       @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; } }
     `}</style>

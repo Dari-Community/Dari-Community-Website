@@ -2,6 +2,7 @@ import { Icon } from "@/components/icon";
 const navItems = [
   ["درباره ما", "/#about"],
   ["نگرش ما", "/#principles"],
+  ["اکوسیستم", "/#ecosystem"],
   ["روش ساخت", "/#approach"],
   ["ایده‌ها", "/ideas"],
 ];
@@ -20,7 +21,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <a href="https://github.com/Dari-Community" target="_blank" rel="noreferrer"
-          className="dc-button inline-flex items-center gap-2 rounded-xl border border-[#287dff]/40 bg-[#075BFF]/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-[#075BFF]/20">
+          className="dc-button dc-shine relative overflow-hidden inline-flex items-center gap-2 rounded-xl border border-[#287dff]/40 bg-[#075BFF]/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-[#075BFF]/20">
           <span>گیت‌هاب</span><Icon name="arrow-up-right" />
         </a>
       </div>
