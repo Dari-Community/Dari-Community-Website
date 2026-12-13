@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center" dir="rtl">
 
-## Getting Started
+<img src="public/dari-community-logo.webp" alt="لوگوی دری کامیونیتی" width="120">
 
-First, run the development server:
+# دری کامیونیتی (Dari Community)
+
+وب‌سایت رسمی دری کامیونیتی؛ یک حرکت متن‌باز برای ساخت ابزارها، منابع و تجربه‌های دیجیتال مفید به زبان‌های دری و پښتو.
+
+**دری** | [پښتو](README-ps.md)
+
+[🌐 باز کردن وب‌سایت](https://daricommunity.vercel.app)
+
+</div>
+
+<div dir="rtl">
+
+## امکانات
+
+- **سه زبان:** دری (زبان اصلی، در آدرس `/`)، پښتو (`/ps`) و انگلیسی (`/en`). انتخاب‌گر زبان در سربرگ و منوی موبایل است و با تغییر زبان، در همان صفحه و همان بخش می‌مانید.
+- **راست‌به‌چپ و چپ‌به‌راست:** دری و پښتو راست‌به‌چپ و انگلیسی چپ‌به‌راست نمایش داده می‌شوند. انیمیشن‌ها و فلش‌ها هم همراه جهت صفحه برمی‌گردند.
+- **حالت روشن و تاریک:** کلید آسمان کوچک (مهتاب و ستاره‌ها به خورشید و ابر) با انتقال دایره‌ای نرم. حالت پیش‌فرض تاریک است و انتخاب شما ذخیره می‌شود.
+- **صحنهٔ سه‌بعدی:** پس‌زمینهٔ تعاملی با three.js در بخش اول، «روش ساخت» و «بپیوندید».
+- **سربرگ چسبان و منوی موبایل:** منوی تمام‌صفحه با انیمیشن، که با کلید Escape یا زدن بیرون از آن بسته می‌شود.
+- **اکوسیستم:** سه زبانه برای دیتاست‌ها، فروشگاه اپ و پروژه‌های جامعه.
+- **صفحهٔ ایده‌ها (`/ideas`):** ثبت ایدهٔ جدید و رأی‌دهی زنده، هر نفر یک رأی و بدون ثبت‌نام. پنل مدیریت در `/ideas/admin` است.
+- **سازگار با موبایل:** طراحی واکنش‌گرا، و احترام به تنظیم «کاهش حرکت» دستگاه.
+
+## فناوری‌ها
+
+- [Next.js](https://nextjs.org) 16 با App Router
+- React 19 و TypeScript
+- Tailwind CSS 4
+- three.js برای صحنه‌های سه‌بعدی
+- Upstash Redis برای ذخیرهٔ ایده‌ها و رأی‌ها
+
+## اجرا روی کمپیوتر
+
+به Node.js نسخهٔ ۲۰ یا بالاتر نیاز دارید.
 
 ```bash
+git clone https://github.com/Dari-Community/Dari-Community-Website.git
+cd Dari-Community-Website
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سپس [http://localhost:3000](http://localhost:3000) را در مرورگر باز کنید.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### متغیرهای محیطی
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+برای کار کردن صفحهٔ ایده‌ها، یک فایل `.env.local` بسازید:
 
-## Learn More
+```bash
+UPSTASH_REDIS_REST_URL=...
+UPSTASH_REDIS_REST_TOKEN=...
+ADMIN_KEY=...      # کلید ورود به پنل مدیریت ایده‌ها
+VOTE_SALT=...      # اختیاری
+```
 
-To learn more about Next.js, take a look at the following resources:
+بقیهٔ صفحات بدون این متغیرها هم کار می‌کنند.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### دستورها
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| دستور | کار |
+| --- | --- |
+| `npm run dev` | اجرای سرور توسعه |
+| `npm run build` | ساخت نسخهٔ نهایی |
+| `npm run start` | اجرای نسخهٔ نهایی |
+| `npm run lint` | بررسی کد با ESLint |
 
-## Deploy on Vercel
+## ساختار پروژه
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+app/
+  [lang]/          صفحه‌ها برای هر زبان (خانه، ایده‌ها، مدیریت)
+  ideas/           اکشن‌های سرور برای ایده‌ها و رأی‌ها
+  globals.css      استایل‌های پایه
+  motion.css       انیمیشن‌ها و استایل اجزا
+  theme-light.css  رنگ‌های حالت روشن
+components/        اجزای صفحه (سربرگ، بخش‌ها، فوتر، صحنهٔ سه‌بعدی...)
+dictionaries/      ترجمه‌ها: fa.ts (دری)، ps.ts (پښتو)، en.ts (انگلیسی)
+lib/               i18n و منطق ایده‌ها
+proxy.ts           مسیرهای زبان (دری بدون پیشوند، /ps و /en)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## افزودن یا اصلاح ترجمه
+
+همهٔ متن‌ها در پوشهٔ `dictionaries/` هستند. فایل `fa.ts` مرجع است و `ps.ts` و `en.ts` باید همان کلیدها را داشته باشند؛ TypeScript کلید جاافتاده را نشان می‌دهد. ترجمهٔ پښتو با کمک هوش مصنوعی نوشته شده و از بازبینی پښتوزبانان استقبال می‌کنیم.
+
+## مشارکت
+
+برای مشارکت لازم نیست حتماً برنامه‌نویس باشید. پیشنهاد ایده، گزارش خطا، بهبود ترجمه یا مستندات هم ارزشمند است. لطفاً پیش از شروع [راهنمای مشارکت](CONTRIBUTING.md) و [آیین‌نامهٔ رفتاری](CODE_OF_CONDUCT.md) را بخوانید.
+
+- [گزارش خطا یا پیشنهاد](https://github.com/Dari-Community/Dari-Community-Website/issues)
+- [ثبت ایده در وب‌سایت](https://daricommunity.vercel.app/ideas)
+- [دری کامیونیتی در گیت‌هاب](https://github.com/Dari-Community)
+
+## مجوز
+
+این پروژه متن‌باز است. جزئیات در فایل [LICENSE.md](LICENSE.md) آمده است.
+
+</div>
