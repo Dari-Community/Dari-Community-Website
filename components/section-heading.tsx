@@ -1,11 +1,11 @@
-type SectionHeadingProps = { eyebrow: string; title: string; description?: string; align?: "start" | "center" };
+type SectionHeadingProps = { eyebrow: string; title: string; description?: string; align?: "right" | "center" };
 
-export function SectionHeading({ eyebrow, title, description, align = "start" }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, description, align = "right" }: SectionHeadingProps) {
   return (
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="lc-eyebrow" dir="ltr">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-black leading-[1.6] tracking-tight sm:text-4xl">{title}</h2>
-      {description && <p className="mt-3 text-sm leading-8 text-(--muted)">{description}</p>}
+      <p className="text-[10px] font-extrabold tracking-[.24em] text-[#FB515F]">{eyebrow}</p>
+      <h2 className="mt-4 text-3xl font-black leading-[1.6] tracking-tight text-[#FED1DA] sm:text-4xl">{title}</h2>
+      {description && <p className="mt-4 text-sm leading-8 text-[#AA9297]">{description}</p>}
     </div>
   );
 }

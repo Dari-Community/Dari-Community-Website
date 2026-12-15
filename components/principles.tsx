@@ -1,25 +1,29 @@
 import { SectionHeading } from "@/components/section-heading";
-import { Icon, type IconName } from "@/components/icon";
+import { type IconName } from "@/components/icon";
+import { PrinciplesDeck } from "@/components/principles-deck";
 import type { Dictionary } from "@/dictionaries/fa";
 
-const icons: IconName[] = ["arrow-up-right", "command", "target", "sparkle", "bolt"];
+export type Principle = { n: string; title: string; en: string; text: string; icon: IconName };
+
+const meta: Omit<Principle, "title" | "text">[] = [
+  { n: "01", en: "START SIMPLE", icon: "arrow-up-right" },
+  { n: "02", en: "OPEN BY DEFAULT", icon: "command" },
+  { n: "03", en: "REAL PROBLEMS", icon: "target" },
+  { n: "04", en: "COMMUNITY DRIVEN", icon: "sparkle" },
+  { n: "05", en: "LOCAL FIRST", icon: "bolt" },
+];
 
 export function Principles({ t }: { t: Dictionary }) {
   const p = t.principles;
+  const principles: Principle[] = meta.map((m, i) => ({ ...m, ...p.items[i] }));
   return (
-    <section id="principles" className="py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading eyebrow="PRINCIPLES" title={p.title} description={p.description} />
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {p.items.map((item, i) => (
-            <article key={item.title} className="lc-card p-5">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-(--ruby)/15 text-(--accent)"><Icon name={icons[i]} className="h-5 w-5" /></span>
-              <h3 className="mt-4 text-sm font-extrabold">{item.title}</h3>
-              <p className="mt-2 text-xs leading-7 text-(--muted)">{item.text}</p>
-            </article>
-          ))}
+    <section id="principles" className="relative">
+      <PrinciplesDeck principles={principles}>
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <SectionHeading eyebrow="02 / OUR PRINCIPLES" title={p.title} description={p.description} />
+          <p className="hidden max-w-xs text-xs leading-7 text-[#8F777C] md:block">{p.note}</p>
         </div>
-      </div>
+      </PrinciplesDeck>
     </section>
   );
 }

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
+import "../motion.css";
+import "../theme-light.css";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale, localeMeta, locales, localePath } from "@/lib/i18n";
 import { I18nProvider } from "@/components/i18n-provider";

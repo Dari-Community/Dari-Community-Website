@@ -25,12 +25,12 @@ export default async function AdminPage({ params }: PageProps<"/[lang]/ideas/adm
   const t = await getDictionary(lang);
   const { dir, htmlLang } = localeMeta[lang];
   return (
-    <main dir={dir} lang={htmlLang} className="min-h-screen bg-(--bg) text-(--text)">
+    <main dir={dir} lang={htmlLang} className="dc-site min-h-screen bg-[#090506] text-[#FED1DA]">
       <SiteHeader />
       <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8">
-        <p className="text-[10px] font-extrabold tracking-[.24em] text-(--accent)" dir="ltr">ADMIN</p>
+        <p className="text-[10px] font-extrabold tracking-[.24em] text-[#FB515F]" dir="ltr">ADMIN</p>
         <h1 className="mt-4 mb-10 text-3xl font-black">{t.ideas.admin.title}</h1>
-        <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-(--chip)" />}>
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-white/[.03]" />}>
           <Admin />
         </Suspense>
       </section>
