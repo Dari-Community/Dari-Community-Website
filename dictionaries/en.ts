@@ -3,7 +3,7 @@ import type { Dictionary } from "./fa";
 const en: Dictionary = {
   meta: {
     title: "Laal Community | لعل کامیونیتی",
-    description: "Laal Community is an open-source movement building useful tools, resources and digital experiences in Persian and Pashto.",
+    description: "Laal Community is a tech community building useful tools, resources and digital experiences in Persian and Pashto.",
     ideasTitle: "Ideas",
     ideasDescription: "Send your ideas to Laal Community and vote for the best ones.",
     adminTitle: "Manage ideas",
@@ -29,7 +29,7 @@ const en: Dictionary = {
     badge: "From rough stone to gem",
     line1: "A part of the internet,",
     line2: "for the people of Afghanistan.",
-    text: "Laal Community is an open-source movement building useful tools, resources and digital experiences in Persian and Pashto, to strengthen Afghanistan's technology infrastructure.",
+    text: "Laal Community is a tech community building useful tools, resources and digital experiences in Persian and Pashto, to strengthen Afghanistan's technology infrastructure.",
     ctaAbout: "Get to know us",
     ctaGithub: "Contribute on GitHub",
     ctaIdeas: "Ideas",
@@ -41,7 +41,7 @@ const en: Dictionary = {
   },
   about: {
     title: "Technology should speak people's language and meet their needs.",
-    description: "Laal Community is a place to find digital needs, design solutions and build free, practical projects.",
+    description: "Laal Community is a place to find digital needs, design solutions and build practical projects.",
     text: "We want Persian and Pashto to have a stronger place in technology, and useful digital tools and resources to be within reach for the people of Afghanistan. This isn't only about code. It's about working together, learning, documenting, and turning small ideas into resources others can use and build on.",
     mission: ["Strengthening Afghanistan's tech infrastructure", "Making useful digital tools accessible", "Growing the presence of Afghanistan's languages in technology", "Expanding open-source collaboration and learning"],
     marquee: [
