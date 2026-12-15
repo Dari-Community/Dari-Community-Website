@@ -45,19 +45,19 @@ export function Hero({ t, lang }: { t: Dictionary; lang: Locale }) {
           </div>
         </div>
 
-        <div className="dc-stage relative mx-auto flex min-h-[380px] w-full max-w-[520px] items-center justify-center sm:min-h-[520px]">
+        <div className="dc-stage relative mx-auto flex min-h-[460px] w-full max-w-[520px] items-center justify-center sm:min-h-[520px]">
           <HeroScene />
           <div className="absolute h-[240px] w-[240px] rounded-full bg-[#C8102E]/25 blur-[90px] sm:h-[320px] sm:w-[320px]" />
-          <div className="dc-tilt relative z-10 flex h-[230px] w-[230px] items-center justify-center sm:h-[310px] sm:w-[310px]">
+          <div className="dc-tilt relative z-10 flex h-[250px] w-[250px] items-center justify-center sm:h-[310px] sm:w-[310px]">
             <div className="dc-float dc-pop h-full w-full">
               <img src="/laal-logo.webp" alt={h.logoAlt} className="h-full w-full object-contain drop-shadow-[0_0_48px_rgba(255,59,92,.45)]" />
             </div>
           </div>
-          <div className="dc-chip dc-chip-a absolute right-0 top-[12%] z-20 rounded-xl border border-white/10 bg-[#221114]/70 px-4 py-3 shadow-xl backdrop-blur-xl">
-            <p className="text-[9px] tracking-[.18em] text-[#8F777C]" dir="ltr">OPEN SOURCE</p>
+          <div className="dc-chip dc-chip-a absolute right-0 top-0 sm:top-[12%] z-20 rounded-xl border border-white/10 bg-[#221114]/70 px-4 py-3 shadow-xl backdrop-blur-xl">
+            <p className="text-[9px] tracking-[.18em] text-[#8F777C]" dir="ltr">LAAL COMMUNITY</p>
             <p className="mt-1 text-xs font-bold text-white">{h.chipA}</p>
           </div>
-          <div className="dc-chip dc-chip-b absolute bottom-[10%] left-0 z-20 rounded-xl border border-[#fb6183]/20 bg-[#221114]/75 px-4 py-3 shadow-xl backdrop-blur-xl">
+          <div className="dc-chip dc-chip-b absolute bottom-0 left-0 sm:bottom-[10%] z-20 rounded-xl border border-[#fb6183]/20 bg-[#221114]/75 px-4 py-3 shadow-xl backdrop-blur-xl">
             <p className="text-[9px] tracking-[.18em] text-[#cb7b8c]" dir="ltr">BUILT FOR COMMUNITY</p>
             <p className="mt-1 text-xs font-bold text-white">{h.chipB}</p>
           </div>

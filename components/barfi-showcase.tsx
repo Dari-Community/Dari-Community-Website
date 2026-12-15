@@ -33,14 +33,14 @@ export function BarfiShowcase() {
           <p className="text-[10px] font-extrabold tracking-[.24em] text-[#FB515F]">04 / FLAGSHIP</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <h2 className="text-5xl font-black leading-[1.4] text-[#FED1DA] sm:text-6xl"><span className="dc-gradient-text">{b.name}</span></h2>
-            <span className="lc-soon relative inline-flex items-center gap-2 rounded-full border border-[#FF3B5C]/40 bg-[#FF3B5C]/10 px-4 py-1.5 text-xs font-extrabold text-[#ffd0d8]">
+            <span className="lc-soon relative inline-flex items-center gap-2 rounded-full border border-[#FF3B5C]/40 bg-[#FF3B5C]/10 px-4 py-1.5 lc-soon-text text-xs font-extrabold text-[#ffd0d8]">
               <span className="dc-ping relative h-1.5 w-1.5 rounded-full bg-[#FF3B5C] shadow-[0_0_12px_#FF3B5C]" />
               {b.soon}
             </span>
           </div>
           <h3 className="mt-5 max-w-xl text-2xl font-black leading-[1.7] text-[#F5E8EA] sm:text-3xl">{b.title}</h3>
           <p className="mt-5 max-w-xl text-sm leading-8 text-[#BCA5A9] sm:text-base sm:leading-9">{b.text}</p>
-          <ul className="mt-8 grid max-w-xl grid-cols-2 gap-3">
+          <ul className="mt-8 grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-3">
             {b.features.map((f) => (
               <li key={f} className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[.03] px-4 py-3 text-xs font-bold text-[#E5D6D9] backdrop-blur sm:text-sm">
                 <span className="h-2 w-2 shrink-0 rotate-45 bg-gradient-to-br from-[#FF3B5C] to-[#7D0A24] shadow-[0_0_10px_#FF3B5C]" />

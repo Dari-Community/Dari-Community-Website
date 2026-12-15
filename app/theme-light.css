@@ -108,3 +108,7 @@ html[data-theme="light"] .dc-header[data-scrolled="1"] .dc-header-bar{box-shadow
 html[data-theme="light"] .dc-navlink:hover{background:rgba(60,20,27,.05)}
 html[data-theme="light"] .dc-burger{color:#1d0c0f}
 html[data-theme="light"] .dc-progress{opacity:.9}
+html[data-theme="light"] .lc-soon-text{color:#9d0b24}
+html[data-theme="light"] .lc-soon{background:rgba(200,16,46,.10);border-color:rgba(200,16,46,.45)}
+html[data-theme="light"] .lc-barfi-glass{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(255,59,92,.10) 45%,rgba(200,16,46,.18));border-color:rgba(200,16,46,.25)}
+html[data-theme="light"] .lc-barfi-ring{border-color:rgba(200,16,46,.4)}
