@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/ideas">): 
     title: t.meta.ideasTitle,
     description: t.meta.ideasDescription,
     alternates: { canonical: localePath(lang, "/ideas"), languages: { "fa-AF": "/ideas", "ps-AF": "/ps/ideas", en: "/en/ideas" } },
-    openGraph: { title: `${t.meta.ideasTitle} | Dari Community`, description: t.meta.ideasDescription, url: localePath(lang, "/ideas") },
+    openGraph: { title: `${t.meta.ideasTitle} | Laal Community`, description: t.meta.ideasDescription, url: localePath(lang, "/ideas") },
   };
 }
 
@@ -34,7 +34,7 @@ function PollSkeleton() {
   return (
     <div className="space-y-3">
       {[0, 1, 2].map((i) => (
-        <div key={i} className="h-28 animate-pulse rounded-2xl border border-white/[.06] bg-[#0B0B16]" />
+        <div key={i} className="h-28 animate-pulse rounded-2xl border border-(--line) bg-(--surface)" />
       ))}
     </div>
   );
@@ -46,32 +46,31 @@ export default async function IdeasPage({ params }: PageProps<"/[lang]/ideas">) 
   const t = await getDictionary(lang);
   const { dir, htmlLang } = localeMeta[lang];
   return (
-    <main dir={dir} lang={htmlLang} className="dc-site min-h-screen overflow-x-clip bg-[#050509] text-[#F5F5FF] selection:bg-cyan-300 selection:text-[#050509]">
+    <main dir={dir} lang={htmlLang} className="min-h-screen overflow-x-clip bg-(--bg) text-(--text) ">
       <SiteHeader />
 
-      <section className="dc-noise relative isolate mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:px-10">
-        <div className="dc-grid absolute inset-x-0 top-0 -z-10 h-[520px]" />
-        <div className="absolute -right-48 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-[#075BFF]/15 blur-[130px] dc-pulse" />
-        <div className="absolute -left-40 top-40 -z-10 h-[360px] w-[360px] rounded-full bg-[#792BFF]/15 blur-[130px] dc-pulse" />
+      <section className="relative isolate mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24">
+        <div className="absolute -right-48 top-10 -z-10 h-[420px] w-[420px] rounded-full bg-(--ruby)/15 blur-[130px] " />
+        <div className="absolute -left-40 top-40 -z-10 h-[360px] w-[360px] rounded-full bg-(--ruby)/15 blur-[130px] " />
 
-        <div className="dc-enter grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#00D9FF]/20 bg-[#00D9FF]/[.06] px-4 py-2 text-[11px] font-bold text-[#7cecff]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00D9FF] shadow-[0_0_12px_#00D9FF]" />
+            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-(--ruby)/20 bg-(--ruby)/[.06] px-4 py-2 text-[11px] font-bold text-(--accent)">
+              <span className="h-1.5 w-1.5 rounded-full bg-(--ruby) " />
               {t.ideas.badge}
             </div>
             <h1 className="text-[2.3rem] font-black leading-[1.55] tracking-tight sm:text-5xl">
               {t.ideas.titleA}
-              <span className="dc-gradient-text block">{t.ideas.titleB}</span>
+              <span className="text-(--accent) block">{t.ideas.titleB}</span>
             </h1>
-            <p className="mt-6 max-w-md text-sm leading-9 text-[#A5A5BC]">{t.ideas.text}</p>
-            <a href="#new-idea" className="dc-button mt-8 inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#E8E8F5] hover:border-[#8b75ff]/50 hover:bg-white/[.08]">
+            <p className="mt-6 max-w-md text-sm leading-9 text-(--muted)">{t.ideas.text}</p>
+            <a href="#new-idea" className="mt-8 inline-flex items-center gap-3 rounded-xl border border-(--line) bg-(--chip) px-6 py-3.5 text-sm font-bold text-(--text) hover:border-(--ruby)/50 hover:bg-(--chip)">
               {t.ideas.newIdea} <Icon name="arrow-down" />
             </a>
           </div>
 
           <div>
-            <p className="mb-4 text-[10px] font-extrabold tracking-[.24em] text-[#51DFFF]" dir="ltr">LIVE RANKING</p>
+            <p className="mb-4 text-[10px] font-extrabold tracking-[.24em] text-(--accent)" dir="ltr">LIVE RANKING</p>
             <Suspense fallback={<PollSkeleton />}>
               <Poll />
             </Suspense>
@@ -79,11 +78,11 @@ export default async function IdeasPage({ params }: PageProps<"/[lang]/ideas">) 
         </div>
       </section>
 
-      <section id="new-idea" className="relative border-t border-white/[.06] bg-[#090914] py-24 sm:py-28">
-        <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-24 lg:px-10">
+      <section id="new-idea" className="relative border-t border-(--line) bg-(--surface-2) py-24 sm:py-28">
+        <div className="relative mx-auto grid max-w-6xl gap-14 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-24">
           <SectionHeading eyebrow="SHARE AN IDEA" title={t.ideas.shareTitle} description={t.ideas.shareText} />
-          <div className="rounded-2xl border border-white/10 bg-[#070711]/60 p-6 backdrop-blur-xl sm:p-8">
-            <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-white/[.03]" />}>
+          <div className="rounded-2xl border border-(--line) bg-(--surface)/60 p-6 backdrop-blur-xl sm:p-8">
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-(--chip)" />}>
               <IdeaForm />
             </Suspense>
           </div>

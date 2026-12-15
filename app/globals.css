@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
+/* Laal Community: the red of Badakhshan's laal (spinel ruby). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0d0507;
+  --surface: #170a0d;
+  --surface-2: #1f0e12;
+  --line: rgb(255 255 255 / .09);
+  --chip: rgb(255 255 255 / .05);
+  --text: #fbf3f4;
+  --muted: #c3aeb2;
+  --faint: #8c7378;
+  --ruby: #c8102e;
+  --ruby-deep: #7d0a1f;
+  --accent: #ff5f7e;
+  --ok: #3ecf8e;
+  --err: #ffb347;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg: #fdf8f8;
+  --surface: #ffffff;
+  --surface-2: #faf0f1;
+  --line: rgb(80 10 20 / .1);
+  --chip: rgb(120 10 30 / .05);
+  --text: #23080d;
+  --muted: #5e4247;
+  --faint: #8a6d72;
+  --ruby: #b30e2a;
+  --ruby-deep: #6e0919;
+  --accent: #b30e2a;
+  --ok: #138a55;
+  --err: #b45309;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Vazirmatn", var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+::selection { background: var(--ruby); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+@layer components {
+.lc-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; border-radius: .9rem; padding: .8rem 1.4rem; font-size: .875rem; font-weight: 800; transition: transform .2s, background-color .2s, border-color .2s, box-shadow .2s; }
+.lc-btn:hover { transform: translateY(-2px); }
+.lc-btn-primary { color: #fff; background: linear-gradient(135deg, var(--ruby), var(--ruby-deep)); box-shadow: 0 10px 30px -12px var(--ruby); }
+.lc-btn-ghost { color: var(--text); border: 1px solid var(--line); background: var(--chip); }
+.lc-btn-ghost:hover { border-color: color-mix(in srgb, var(--ruby) 55%, transparent); }
+.lc-card { border: 1px solid var(--line); background: var(--surface); border-radius: 1.25rem; transition: border-color .25s, transform .25s; }
+.lc-card:hover { border-color: color-mix(in srgb, var(--ruby) 45%, transparent); transform: translateY(-3px); }
+.lc-eyebrow { font-size: .7rem; font-weight: 800; letter-spacing: .22em; color: var(--accent); }
+.lc-flip { transform: scaleX(1); }
+[dir="ltr"] .lc-flip { transform: scaleX(-1); }
+
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.lc-glow { background: radial-gradient(closest-side, color-mix(in srgb, var(--ruby) 45%, transparent), transparent); }
+.lc-float { animation: lc-float 7s ease-in-out infinite; }
+@keyframes lc-float { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
+.lc-rise { animation: lc-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes lc-rise { from { opacity: 0; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.lc-tab-pill { background: linear-gradient(135deg, var(--ruby), var(--ruby-deep)); transition: inset-inline-start .35s cubic-bezier(.2,.7,.2,1); }
+.lc-pop { transition: opacity .2s, transform .2s; }
+.lc-pop[data-open="0"] { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+
+.lc-moon { display: none; }
+html[data-theme="light"] .lc-sun { display: none; }
+html[data-theme="light"] .lc-moon { display: block; }

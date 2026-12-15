@@ -1,10 +1,10 @@
 <div align="center" dir="rtl">
 
-<img src="public/dari-community-logo.webp" alt="لوگوی دری کامیونیتی" width="120">
+<img src="public/laal-logo.webp" alt="لوگوی لعل کامیونیتی" height="140">
 
-# دری کامیونیتی (Dari Community)
+# لعل کامیونیتی (Laal Community)
 
-وب‌سایت رسمی دری کامیونیتی؛ یک حرکت متن‌باز برای ساخت ابزارها، منابع و تجربه‌های دیجیتال مفید به زبان‌های دری و پښتو.
+وب‌سایت رسمی لعل کامیونیتی؛ یک حرکت متن‌باز برای ساخت ابزارها، منابع و تجربه‌های دیجیتال مفید به زبان‌های دری و پښتو.
 
 **دری** | [پښتو](README-ps.md)
 
@@ -38,8 +38,8 @@
 به Node.js نسخهٔ ۲۰ یا بالاتر نیاز دارید.
 
 ```bash
-git clone https://github.com/Dari-Community/Dari-Community-Website.git
-cd Dari-Community-Website
+git clone https://github.com/Laal-Community/Laal-Community-Website.git
+cd Laal-Community-Website
 npm install
 npm run dev
 ```
@@ -91,9 +91,9 @@ proxy.ts           مسیرهای زبان (دری بدون پیشوند، /ps �
 
 برای مشارکت لازم نیست حتماً برنامه‌نویس باشید. پیشنهاد ایده، گزارش خطا، بهبود ترجمه یا مستندات هم ارزشمند است. لطفاً پیش از شروع [راهنمای مشارکت](CONTRIBUTING.md) و [آیین‌نامهٔ رفتاری](CODE_OF_CONDUCT.md) را بخوانید.
 
-- [گزارش خطا یا پیشنهاد](https://github.com/Dari-Community/Dari-Community-Website/issues)
+- [گزارش خطا یا پیشنهاد](https://github.com/Laal-Community/Laal-Community-Website/issues)
 - [ثبت ایده در وب‌سایت](https://daricommunity.vercel.app/ideas)
-- [دری کامیونیتی در گیت‌هاب](https://github.com/Dari-Community)
+- [لعل کامیونیتی در گیت‌هاب](https://github.com/Laal-Community)
 
 ## مجوز
 

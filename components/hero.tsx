@@ -1,72 +1,31 @@
 import { Icon } from "@/components/icon";
-import { HeroScene } from "@/components/hero-scene";
 import type { Dictionary } from "@/dictionaries/fa";
 import { localePath, type Locale } from "@/lib/i18n";
+import { GITHUB, LOGO } from "@/lib/site";
 
 export function Hero({ t, lang }: { t: Dictionary; lang: Locale }) {
   const h = t.hero;
   return (
-    <section id="hero" className="dc-hero dc-noise relative isolate mx-auto flex min-h-[calc(100svh-90px)] max-w-7xl items-center px-5 pb-28 pt-16 sm:px-8 lg:min-h-[820px] lg:px-10">
-      <div className="dc-grid dc-grid-move absolute inset-x-0 top-0 -z-10 h-[760px]" />
-      <div className="dc-spotlight pointer-events-none absolute inset-0 -z-10" />
-      <div className="dc-aurora absolute -right-48 top-20 -z-10 h-[520px] w-[520px] rounded-full bg-[#075BFF]/20 blur-[130px]" />
-      <div className="dc-aurora dc-aurora-2 absolute -left-40 top-44 -z-10 h-[430px] w-[430px] rounded-full bg-[#792BFF]/20 blur-[130px]" />
-
-      <div className="grid w-full items-center gap-10 lg:grid-cols-[1.08fr_.92fr] lg:gap-8">
-        <div className="relative z-10">
-          <div className="dc-rise mb-7 inline-flex items-center gap-2 rounded-full border border-[#00D9FF]/20 bg-[#00D9FF]/[.06] px-4 py-2 text-[11px] font-bold text-[#7cecff] backdrop-blur" style={{ animationDelay: ".1s" }}>
-            <span className="dc-ping relative h-1.5 w-1.5 rounded-full bg-[#00D9FF] shadow-[0_0_12px_#00D9FF]" />
-            {h.badge}
-          </div>
-          <h1 className="max-w-3xl text-[2.65rem] font-black leading-[1.55] tracking-tight sm:text-5xl lg:text-[4.1rem]">
-            <span className="dc-line-mask"><span className="dc-hline" style={{ animationDelay: ".25s" }}>{h.line1}</span></span>
-            <span className="dc-line-mask"><span className="dc-hline" style={{ animationDelay: ".42s" }}><span className="dc-gradient-text dc-shimmer">{h.line2}</span></span></span>
-          </h1>
-          <p className="dc-rise mt-7 max-w-2xl text-sm leading-9 text-[#A5A5BC] sm:text-base sm:leading-10" style={{ animationDelay: ".65s" }}>
-            {h.text}
-          </p>
-          <div className="dc-rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: ".8s" }}>
-            <a href="#about" data-magnetic className="dc-button dc-shine dc-cta-glow relative inline-flex items-center gap-3 overflow-hidden rounded-xl bg-gradient-to-l from-[#075BFF] to-[#087eea] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-blue-950/50">
-              {h.ctaAbout} <Icon name="arrow-left" className="dc-flip h-4 w-4" />
-            </a>
-            <a href="https://github.com/Dari-Community" target="_blank" rel="noreferrer"
-              className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#E8E8F5] backdrop-blur hover:border-[#8b75ff]/50 hover:bg-white/[.08]">
-              {h.ctaGithub} <Icon name="arrow-up-right" />
-            </a>
-            <a href={localePath(lang, "/ideas")}
-              className="dc-button inline-flex items-center gap-3 rounded-xl border border-[#8b65ff]/35 bg-[#792BFF]/10 px-6 py-3.5 text-sm font-bold text-[#E8E8F5] backdrop-blur hover:border-[#00D9FF]/50 hover:bg-[#792BFF]/20">
-              {h.ctaIdeas} <Icon name="lightbulb" />
-            </a>
-          </div>
-          <div className="dc-rise mt-12 flex flex-wrap gap-x-7 gap-y-3 text-[11px] font-medium text-[#77778F]" style={{ animationDelay: ".95s" }}>
-            <span className="flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" />{h.points[0]}</span>
-            <span className="flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-[#8b65ff]" />{h.points[1]}</span>
-            <span className="flex items-center gap-2"><i className="h-1.5 w-1.5 rounded-full bg-[#2783ff]" />{h.points[2]}</span>
-          </div>
-        </div>
-
-        <div className="dc-stage relative mx-auto flex min-h-[380px] w-full max-w-[520px] items-center justify-center sm:min-h-[520px]">
-          <HeroScene />
-          <div className="absolute h-[240px] w-[240px] rounded-full bg-[#075BFF]/25 blur-[90px] sm:h-[320px] sm:w-[320px]" />
-          <div className="dc-tilt relative z-10 flex h-[230px] w-[230px] items-center justify-center sm:h-[310px] sm:w-[310px]">
-            <div className="dc-float dc-pop h-full w-full">
-              <img src="/dari-community-logo.webp" alt={h.logoAlt} className="h-full w-full object-contain drop-shadow-[0_0_48px_rgba(0,140,255,.45)]" />
-            </div>
-          </div>
-          <div className="dc-chip dc-chip-a absolute right-0 top-[12%] z-20 rounded-xl border border-white/10 bg-[#111222]/70 px-4 py-3 shadow-xl backdrop-blur-xl">
-            <p className="text-[9px] tracking-[.18em] text-[#77778F]" dir="ltr">OPEN SOURCE</p>
-            <p className="mt-1 text-xs font-bold text-white">{h.chipA}</p>
-          </div>
-          <div className="dc-chip dc-chip-b absolute bottom-[10%] left-0 z-20 rounded-xl border border-[#8b65ff]/20 bg-[#111222]/75 px-4 py-3 shadow-xl backdrop-blur-xl">
-            <p className="text-[9px] tracking-[.18em] text-[#8c7bcb]" dir="ltr">BUILT FOR COMMUNITY</p>
-            <p className="mt-1 text-xs font-bold text-white">{h.chipB}</p>
-          </div>
+    <section id="hero" className="relative isolate mx-auto grid max-w-6xl items-center gap-10 px-5 pb-20 pt-12 sm:px-8 lg:min-h-[640px] lg:grid-cols-[1.15fr_.85fr] lg:pt-16">
+      <div className="lc-rise">
+        <p className="inline-flex items-center gap-2 rounded-full border border-(--line) bg-(--chip) px-4 py-1.5 text-[11px] font-bold text-(--accent)">
+          <span className="h-1.5 w-1.5 rounded-full bg-(--ruby)" />{h.badge}
+        </p>
+        <h1 className="mt-6 text-[2.5rem] font-black leading-[1.5] tracking-tight sm:text-5xl lg:text-6xl">
+          {h.line1}<br /><span className="text-(--accent)">{h.line2}</span>
+        </h1>
+        <p className="mt-5 max-w-xl text-sm leading-9 text-(--muted) sm:text-base">{h.text}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#about" className="lc-btn lc-btn-primary">{h.ctaAbout} <Icon name="arrow-left" className="lc-flip h-4 w-4" /></a>
+          <a href={GITHUB} target="_blank" rel="noreferrer" className="lc-btn lc-btn-ghost">{h.ctaGithub} <Icon name="arrow-up-right" /></a>
+          <a href={localePath(lang, "/ideas")} className="lc-btn lc-btn-ghost">{h.ctaIdeas} <Icon name="lightbulb" /></a>
         </div>
       </div>
-      <a href="#about" className="dc-rise absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[9px] tracking-[.25em] text-[#686880]" style={{ animationDelay: "1.3s" }} aria-label={h.next}>
-        <span>SCROLL TO EXPLORE</span>
-        <span className="dc-mouse"><span className="dc-mouse-dot" /></span>
-      </a>
+      <div className="relative mx-auto flex h-[340px] w-full max-w-[420px] items-center justify-center sm:h-[460px]">
+        <div className="lc-glow absolute inset-0 -z-10 rounded-full" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={LOGO} alt={h.logoAlt} width={344} height={719} fetchPriority="high" className="lc-float h-full w-auto object-contain drop-shadow-[0_20px_40px_rgba(200,16,46,.35)]" />
+      </div>
     </section>
   );
 }

@@ -1,10 +1,10 @@
 <div align="center" dir="rtl">
 
-<img src="public/dari-community-logo.webp" alt="د دري کمیونټي نښان" width="120">
+<img src="public/laal-logo.webp" alt="د لعل کمیونټي نښان" height="140">
 
-# دري کمیونټي (Dari Community)
+# لعل کمیونټي (Laal Community)
 
-د دري کمیونټي رسمي وېب‌پاڼه؛ یو خلاصې سرچینې خوځښت چې په دري او پښتو ژبو ګټور اوزار، سرچینې او ډیجیټل تجربې جوړوي.
+د لعل کمیونټي رسمي وېب‌پاڼه؛ یو خلاصې سرچینې خوځښت چې په دري او پښتو ژبو ګټور اوزار، سرچینې او ډیجیټل تجربې جوړوي.
 
 [دری](README.md) | **پښتو**
 
@@ -38,8 +38,8 @@
 Node.js نسخې ۲۰ یا لوړې ته اړتیا لرئ.
 
 ```bash
-git clone https://github.com/Dari-Community/Dari-Community-Website.git
-cd Dari-Community-Website
+git clone https://github.com/Laal-Community/Laal-Community-Website.git
+cd Laal-Community-Website
 npm install
 npm run dev
 ```
@@ -91,9 +91,9 @@ proxy.ts           د ژبې لارې (دري بې مختاړي، /ps او /en)
 
 د ونډې اخیستو لپاره اړینه نه ده چې پروګرام‌جوړونکی اوسئ. د مفکورې وړاندیز، د تېروتنې راپور، د ژباړې یا اسنادو ښه کول هم ارزښت لري. مهرباني وکړئ له پیل مخکې [د ونډې لارښود](CONTRIBUTING.md) او [د چلند کړنلار](CODE_OF_CONDUCT.md) ولولئ.
 
-- [د تېروتنې راپور یا وړاندیز](https://github.com/Dari-Community/Dari-Community-Website/issues)
+- [د تېروتنې راپور یا وړاندیز](https://github.com/Laal-Community/Laal-Community-Website/issues)
 - [په وېب‌پاڼه کې مفکوره ثبت کړئ](https://daricommunity.vercel.app/ps/ideas)
-- [دري کمیونټي په ګیټ‌هب کې](https://github.com/Dari-Community)
+- [لعل کمیونټي په ګیټ‌هب کې](https://github.com/Laal-Community)
 
 ## جواز
 

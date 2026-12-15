@@ -1,28 +1,20 @@
 import { SectionHeading } from "@/components/section-heading";
-import { AboutMarquee } from "@/components/about-marquee";
 import type { Dictionary } from "@/dictionaries/fa";
 
 export function About({ t }: { t: Dictionary }) {
   const a = t.about;
   return (
-    <section id="about" className="relative isolate overflow-hidden border-y border-white/[.06] bg-[#090914] py-24 sm:py-32">
-      <div className="absolute left-0 top-0 h-full w-1/2 bg-gradient-to-l from-transparent to-[#10102a]/40" />
-      <AboutMarquee rows={a.marquee} />
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-24 lg:px-10">
-        <SectionHeading eyebrow="01 / ABOUT US" title={a.title} description={a.description} />
-        <div>
-          <p className="text-sm leading-9 text-[#A5A5BC]">
-            {a.text}
-          </p>
-          <div className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            {a.mission.map((item, i) => (
-              <div key={item} className="flex items-start gap-3 border-t border-white/10 pt-4">
-                <span className="font-mono text-xs text-[#55DFFF]">0{i + 1}</span>
-                <p className="text-xs font-semibold leading-7 text-[#D6D6E5]">{item}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+    <section id="about" className="border-y border-(--line) bg-(--surface-2) py-20 sm:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
+        <SectionHeading eyebrow="ABOUT" title={a.title} description={a.description} />
+        <ul className="grid content-center gap-3 sm:grid-cols-2">
+          {a.mission.map((item, i) => (
+            <li key={item} className="lc-card flex items-start gap-3 p-5">
+              <span className="font-mono text-xs font-bold text-(--accent)">0{i + 1}</span>
+              <p className="text-sm font-semibold leading-7">{item}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

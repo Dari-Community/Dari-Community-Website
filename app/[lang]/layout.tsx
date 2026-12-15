@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
-import "../motion.css";
-import "../theme-light.css";
 import { getDictionary } from "@/dictionaries";
 import { hasLocale, localeMeta, locales, localePath } from "@/lib/i18n";
 import { I18nProvider } from "@/components/i18n-provider";
@@ -21,14 +19,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const t = await getDictionary(lang);
   return {
     metadataBase: new URL("https://daricommunity.vercel.app"),
-    title: { default: t.meta.title, template: "%s | Dari Community" },
+    title: { default: t.meta.title, template: "%s | Laal Community" },
     description: t.meta.description,
-    applicationName: "Dari Community",
+    applicationName: "Laal Community",
     alternates: {
       canonical: localePath(lang, "/"),
       languages: { "fa-AF": "/", "ps-AF": "/ps", en: "/en", "x-default": "/" },
     },
-    openGraph: { type: "website", siteName: "Dari Community", title: t.meta.title, description: t.meta.description, locale: localeMeta[lang].og, url: localePath(lang, "/") },
+    openGraph: { type: "website", siteName: "Laal Community", title: t.meta.title, description: t.meta.description, locale: localeMeta[lang].og, url: localePath(lang, "/") },
     twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
   };
 }
