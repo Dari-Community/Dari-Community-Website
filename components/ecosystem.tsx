@@ -16,7 +16,7 @@ const datasets: { key: DatasetKey; en: string; site: string; repo: string }[] = 
   { key: "provinces", en: "Afghanistan Provinces", site: "https://laal-community.github.io/dataset-afghanistan-provinces/", repo: GH + "dataset-afghanistan-provinces" },
   { key: "calendar", en: "Solar Hijri Calendar", site: "https://laal-community.github.io/dataset-solar-hijri-calendar/", repo: GH + "dataset-solar-hijri-calendar" },
   { key: "countries", en: "Country Codes", site: "https://laal-community.github.io/dataset-country-codes/", repo: GH + "dataset-country-codes" },
-  { key: "differences", en: "Dari–Persian Differences", site: "https://laal-community.github.io/dataset-dari-persian-differences/", repo: GH + "dataset-dari-persian-differences" },
+  { key: "differences", en: "Afghan & Iranian Persian", site: "https://laal-community.github.io/dataset-dari-persian-differences/", repo: GH + "dataset-dari-persian-differences" },
   { key: "svgData", en: "SVG World Maps Data", site: "https://svg-world-maps.vercel.app/", repo: GH + "svg-world-maps-data" },
 ];
 
@@ -28,7 +28,6 @@ const apps: { key: AppKey; site: string; repo: string; icon: string; color: stri
 ];
 
 const projects: { key: ProjectKey; en: string; site?: string; repo: string }[] = [
-  { key: "fundamentals", en: "Programming Fundamentals", site: "https://laal-community.github.io/Programming-Fundamentals/", repo: GH + "Programming-Fundamentals" },
   { key: "tarhsaz", en: "Tarhsaz", site: "https://laal-community.github.io/Tarhsaz/", repo: GH + "Tarhsaz" },
   { key: "rasid", en: "Rasid Khan", site: "https://laal-community.github.io/Rasid-Khan/", repo: GH + "Rasid-Khan" },
   { key: "svgMaps", en: "SVG World Maps", site: "https://svg-world-maps.vercel.app/", repo: GH + "svg-world-maps" },

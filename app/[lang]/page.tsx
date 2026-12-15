@@ -4,6 +4,7 @@ import { Hero } from "@/components/hero";
 import { About } from "@/components/about";
 import { Principles } from "@/components/principles";
 import { Ecosystem } from "@/components/ecosystem";
+import { BarfiShowcase } from "@/components/barfi-showcase";
 import { BuildApproach } from "@/components/build-approach";
 import { JoinCommunity } from "@/components/join-community";
 import { SiteFooter } from "@/components/site-footer";
@@ -24,6 +25,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <About t={t} />
       <Principles t={t} />
       <Ecosystem />
+      <BarfiShowcase />
       <BuildApproach t={t} />
       <JoinCommunity t={t} />
       <SiteFooter t={t} lang={lang} />
