@@ -102,8 +102,8 @@ const en: Dictionary = {
     features: ["Short, game-like lessons", "Programming and English", "Persian and Pashto"],
     cta: "Follow on GitHub",
     store: "Get it on MyAppKhana",
-    apk: "Direct APK download",
-    storeNote: "We recommend installing from MyAppKhana: simpler, safer, and new versions arrive right there.",
+    pwa: "Open the web app (iPhone & all devices)",
+    storeNote: "Android: install from MyAppKhana. iPhone and any other device: use the web app. In Safari tap Share, then Add to Home Screen; in Chrome, open the menu and tap Install app.",
     alt: "Barfi the snow leopard",
   },
   approach: {
