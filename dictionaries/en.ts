@@ -95,12 +95,15 @@ const en: Dictionary = {
     },
   },
   barfi: {
-    soon: "Coming soon",
+    soon: "Available now",
     name: "Barfi",
     title: "Learn programming and English with Barfi.",
     text: "Barfi, our little snow leopard, is a playful learning app in Persian and Pashto: short daily lessons, points and leagues, and guides from Afghanistan's provinces.",
     features: ["Short, game-like lessons", "Programming and English", "Persian and Pashto"],
     cta: "Follow on GitHub",
+    store: "Get it on MyAppKhana",
+    apk: "Direct APK download",
+    storeNote: "We recommend installing from MyAppKhana: simpler, safer, and new versions arrive right there.",
     alt: "Barfi the snow leopard",
   },
   approach: {

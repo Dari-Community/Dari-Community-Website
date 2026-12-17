@@ -48,10 +48,20 @@ export function BarfiShowcase() {
               </li>
             ))}
           </ul>
-          <a href="https://github.com/Laal-Community/barfi" target="_blank" rel="noreferrer" data-magnetic
-            className="dc-button mt-9 inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#F5E8EA] backdrop-blur hover:border-[#fb6e8b]/50 hover:bg-white/[.08]">
-            {b.cta} <Icon name="arrow-up-right" />
-          </a>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a href="https://myappkhana.com/en/app/barfi" target="_blank" rel="noreferrer" data-magnetic
+              className="dc-button inline-flex items-center gap-3 rounded-xl bg-gradient-to-l from-[#C8102E] to-[#e40e27] px-6 py-3.5 text-sm font-extrabold text-white shadow-[0_10px_40px_-10px_rgba(228,14,39,.7)] hover:brightness-110">
+              <Icon name="arrow-down" /> {b.store}
+            </a>
+            <a href="https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk" rel="noreferrer" data-magnetic
+              className="dc-button inline-flex items-center gap-3 rounded-xl border border-white/15 bg-white/[.04] px-6 py-3.5 text-sm font-bold text-[#F5E8EA] backdrop-blur hover:border-[#fb6e8b]/50 hover:bg-white/[.08]">
+              {b.apk}
+            </a>
+          </div>
+          <p className="mt-4 max-w-xl text-xs leading-7 text-[#BCA5A9] sm:text-sm">
+            {b.storeNote}{" "}
+            <a href="https://github.com/Laal-Community/barfi" target="_blank" rel="noreferrer" className="underline decoration-dotted underline-offset-4 hover:text-[#F5E8EA]">{b.cta}</a>
+          </p>
         </div>
 
         <div ref={stage} data-no-reveal onPointerMove={onMove} onPointerLeave={onLeave} className="lc-barfi-stage relative mx-auto aspect-square w-full max-w-[520px]">
